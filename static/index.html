@@ -1,29 +1,49 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Purchase Order Exception Review</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
-<body><main>
-<header><div class="overline">ACCOUNTS PAYABLE / EXCEPTION REVIEW</div><h1>Purchase Order<br>Exception Review</h1>
-<p>Catch invoice discrepancies before payment. Compare what you ordered, received, and were billed for. See the policy behind each exception and record a human review decision.</p><span id="mode" class="pill">Local three-way matching</span></header>
-<div class="workflow"><span>01 · Upload documents</span><span>02 · Compare lines</span><span>03 · Review exceptions</span></div>
-<section class="panel batch"><div class="overline">THREE-WAY MATCH</div><h2>Compare three CSV files</h2>
-<p class="muted">Try the built-in synthetic sample or upload your own synthetic purchase order, receipt and invoice files. Nothing leaves this computer.</p>
+<body>
+<a class="skip" href="#workspace">Skip to workspace</a>
+<div class="shell">
+<aside class="sidebar" aria-label="Workspace navigation">
+  <a class="brand" href="#workspace"><span class="mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h10l4 4v12H5zM15 4v5h4M8 14l2 2 5-5"/></svg></span><span>Exception Review<small>Accounts payable</small></span></a>
+  <div class="sidebar-group"><p>WORKSPACE</p>
+  <nav class="navlinks" aria-label="Workspace sections">
+  <a href="#queue" aria-current="page"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="5" width="16" height="14" rx="2"/><path d="M4 10h16M9 10v9"/></svg>Invoice queue</a>
+  <a href="#policy"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M5 4h14v16H5zM8 9h8m-8 4h8m-8 4h5"/></svg>Policy &amp; cases</a>
+  </nav></div>
+  <div class="sidebar-footer"><span id="mode" class="pill local">Local workspace</span><p>Synthetic data only</p></div>
+</aside>
+<main id="workspace">
+<div class="breadcrumb"><span>Accounts payable</span><span aria-hidden="true">/</span><span>Three-way match</span></div>
+<header class="workspace-header">
+  <div><h1>Invoice exception review</h1><p>Compare what was ordered, received, and billed before an invoice moves to payment.</p></div>
+  <div class="header-actions"><button type="button" id="sample">Load sample batch</button><button type="button" class="primary" id="import-toggle" aria-controls="batch" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 16V4m-5 5 5-5 5 5M5 15v5h14v-5"/></svg>Import CSVs</button></div>
+</header>
+<section class="panel batch" id="batch" aria-labelledby="input-title" hidden>
+<div class="heading"><div><h2 id="input-title">Import a batch</h2><p class="muted">Add purchase orders, goods receipts, and invoices as separate synthetic CSVs.</p></div><button type="button" id="hide-import" aria-label="Close import panel">Close</button></div>
 <form id="batch-form">
 <div class="upload-grid">
-<div><label for="po">Purchase orders CSV</label><input id="po" type="file" name="purchase_orders" accept=".csv,text/csv" required><a href="/samples/purchase_orders.csv" download>Sample purchase orders</a></div>
-<div><label for="gr">Goods receipts CSV</label><input id="gr" type="file" name="goods_receipts" accept=".csv,text/csv" required><a href="/samples/goods_receipts.csv" download>Sample goods receipts</a></div>
-<div><label for="inv">Invoices CSV</label><input id="inv" type="file" name="invoices" accept=".csv,text/csv" required><a href="/samples/invoices.csv" download>Sample invoices</a></div>
+<div class="upload-card"><label for="po">Purchase orders CSV</label><input id="po" type="file" name="purchase_orders" accept=".csv,text/csv" required><a href="/samples/purchase_orders.csv" download>Download sample</a></div>
+<div class="upload-card"><label for="gr">Goods receipts CSV</label><input id="gr" type="file" name="goods_receipts" accept=".csv,text/csv" required><a href="/samples/goods_receipts.csv" download>Download sample</a></div>
+<div class="upload-card"><label for="inv">Invoices CSV</label><input id="inv" type="file" name="invoices" accept=".csv,text/csv" required><a href="/samples/invoices.csv" download>Download sample</a></div>
 </div>
-<details><summary>Optional local policy file</summary><label for="policies">Policy overrides JSON</label><input id="policies" type="file" name="policies" accept=".json,application/json"><p class="muted">Fictional policy text only. It can change the evidence text, never the matching rules.</p></details>
-<div class="choices"><button class="primary" type="submit">Run three-way match</button><button type="button" id="sample">Run built-in sample</button></div>
-</form>
+<div class="form-bottom"><details><summary>Optional policy override</summary><label for="policies">Policy overrides JSON</label><input id="policies" type="file" name="policies" accept=".json,application/json"><p class="muted">Changes the cited policy text, not the matching rules.</p></details>
+<button class="primary" type="submit">Run three-way match</button></div></form>
 <p id="batch-error" role="alert"></p>
-<div id="batch-results" aria-live="polite"></div></section>
-<div class="grid"><section class="panel"><div class="overline">OPTIONAL FREE-TEXT SEARCH</div><h2>Describe a separate exception</h2><span id="search-mode" class="pill">Loading search mode</span>
-<p class="muted">Use one synthetic scenario. Don’t enter real account numbers or vendor information.</p>
+</section>
+<div class="desk">
+<section class="panel queue" id="queue" aria-labelledby="queue-title"><h2 id="queue-title" tabindex="-1">Invoice queue</h2><p class="section-hint">Results from the current batch</p>
+<p id="batch-announcement" class="sr-only" role="status"></p>
+<div id="batch-results"><div class="empty"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M4 12l3-7h10l3 7v7H4zM4 12h5l1 3h4l1-3h5"/></svg></span><h3>No batch loaded</h3><p>Import your CSV files or load the sample to try the workflow with 12 fictional invoice lines.</p><button type="button" id="empty-sample">Load sample batch</button></div></div>
+</section>
+<section class="panel detail" tabindex="-1" id="detail" aria-labelledby="detail-title"><h2 id="detail-title">Invoice details</h2><div class="empty detail-empty"><span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55"><path d="M6 4h9l3 3v13H6zM9 10h6m-6 4h6m-6 3h4"/></svg></span><h3>No invoice selected</h3><p>See the source values, the policy behind each flag, and any reviewer notes.</p></div></section>
+</div>
+<details class="panel policy" id="policy"><summary><strong>Policy lookup &amp; recent cases</strong></summary>
+<div class="policy-grid"><div><span id="search-mode" class="pill">Loading search mode</span>
+<p class="muted">Describe a separate synthetic exception to find relevant policy. This does not change numeric matching.</p>
 <div id="examples" class="choices"><button type="button" data-query="The unit price on the supplier invoice is different from the price on our purchase order.">Price variance</button><button type="button" data-query="Supplier requests a new beneficiary bank account for payments.">Bank change</button><button type="button" data-query="How do I reset my laptop password?">Out of scope</button></div>
-<form id="triage"><label for="query">Exception description</label><textarea id="query" rows="4" maxlength="400" required placeholder="Example: We received only half the quantity on the order…"></textarea><button class="primary" type="submit">Find policy &amp; create case</button></form>
-<h3>Recent cases</h3><div id="recent" class="recent"><p class="muted">No cases yet.</p></div></section>
-<section class="panel" aria-live="polite" tabindex="-1" id="detail"><div class="overline">REVIEW DESK</div><h2>Evidence and decision</h2><p class="muted">Run a case to see the cited policy, recommended next step, and review history.</p></section></div>
+<form id="triage"><label for="query">Exception description</label><textarea id="query" rows="3" maxlength="400" required placeholder="Example: We received only half the quantity on the order…"></textarea><button class="primary" type="submit">Find policy &amp; create case</button></form></div>
+<div><h3>Recent cases</h3><div id="recent" class="recent"><p class="muted">No cases yet.</p></div></div></div></details>
 <p id="error" role="alert"></p>
-<footer>Synthetic playbook · No SAP connection · Review decisions are recorded locally and never sent to an ERP.</footer>
-</main></body></html>
+<footer><span><strong>Exception Review</strong> · Working local prototype</span><span>Synthetic data only · No SAP connection or payments</span></footer>
+</main></div></body></html>

@@ -8,6 +8,8 @@ An accounts payable analyst receives an invoice for 100 units. The purchase orde
 
 ![The review queue shows matched and flagged invoice lines and the figures behind an exception](assets/review-queue.webp)
 
+[See the upload workspace](assets/workspace.webp). The queue is searchable by invoice or PO, filterable by match status, and shows the comparison and policy citations beside the selected line.
+
 ## Business value
 
 | What slows down accounts payable | What the app changes |
@@ -45,7 +47,7 @@ python3 server.py
 # Open http://localhost:8000
 ```
 
-1. Click **Run built-in sample** for 12 fictional invoice lines, or select `purchase_orders.csv`, `goods_receipts.csv` and `invoices.csv` from [data/sample](data/sample), then click **Run three-way match**.
+1. Click **Load sample batch** for 12 fictional invoice lines, or click **Import CSVs**, select `purchase_orders.csv`, `goods_receipts.csv` and `invoices.csv` from [data/sample](data/sample), then click **Run three-way match**.
 2. Open **View INV-010** to see a receipt shortfall and a unit-price variance on one line, with two distinct policy citations. Open **View INV-005** to see two receipts summed for a match.
 3. For a REVIEW row, choose a simulated Buyer or Controller, add a note, and accept or reject the **review recommendation**. This only records the local decision, not a financial approval. MATCH rows need no exception decision.
 4. Save any local test cases in an alternative database with `python3 server.py --db synthetic-demo.sqlite3`.
