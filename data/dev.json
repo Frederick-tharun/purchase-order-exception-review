@@ -1,0 +1,12 @@
+[
+{"q":"Wrong cost each on bill compared with order.","id":"AP-01"},
+{"q":"Received only 7 of the 10 pieces ordered.","id":"WH-02"},
+{"q":"Same vendor bill submitted again.","id":"AP-03"},
+{"q":"Update the supplier's bank account and wire details.","id":"VM-04"},
+{"q":"Chase new arrival date after the missed delivery.","id":"PR-05"},
+{"q":"Fractured goods recorded at arrival.","id":"WH-06"},
+{"q":"Vendor moved its registered office.","id":"VM-11"},
+{"q":"How do I reset my user password?","id":null},
+{"q":"When is the annual holiday party?","id":null},
+{"q":"Process a salary increase for the team.","id":null}
+]

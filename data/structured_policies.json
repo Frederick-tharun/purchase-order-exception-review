@@ -1,0 +1,9 @@
+[
+{"id":"CSV-01","title":"Verify the order-line reference","owner":"Accounts payable","clause":"The purchase order number and line must identify a known order line before any three-way comparison can be performed.","flag":"UNKNOWN_PO_LINE"},
+{"id":"CSV-02","title":"Require evidence of receipt","owner":"Warehouse","clause":"A billed line without a recorded goods receipt must be sent for human review.","flag":"MISSING_RECEIPT"},
+{"id":"CSV-03","title":"Do not bill above the recorded receipt","owner":"Warehouse","clause":"Add all consistent receipts for the order line. A bill exceeding that receipt total must be reconciled before processing.","flag":"RECEIPT_SHORTFALL"},
+{"id":"CSV-04","title":"Do not bill above the order quantity","owner":"Procurement","clause":"Review any billed quantity higher than the approved purchase order line quantity, even if it matches the receipt.","flag":"OVER_ORDER_QTY"},
+{"id":"CSV-05","title":"Reconcile the invoicing currency","owner":"Accounts payable","clause":"A currency mismatch requires review. Do not compare or convert unit prices across currencies in this workflow.","flag":"CURRENCY_MISMATCH"},
+{"id":"CSV-06","title":"Verify the unit price","owner":"Accounts payable","clause":"For the same currency, any exact-decimal difference between invoice and purchase order unit prices requires buyer review.","flag":"PRICE_VARIANCE"},
+{"id":"CSV-07","title":"Verify document identity","owner":"Procurement","clause":"Reconcile supplier, item and unit of measure discrepancies before comparing quantities or prices.","flag":"RECORD_MISMATCH"}
+]

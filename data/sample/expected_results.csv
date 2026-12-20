@@ -1,0 +1,13 @@
+invoice_id,invoice_line,po_id,po_line,expected_status,expected_flags,reason
+INV-001,1,PO-1001,1,MATCH,,All three documents agree
+INV-002,1,PO-1002,1,REVIEW,RECEIPT_SHORTFALL,Invoice exceeds received quantity by 20
+INV-003,1,PO-1003,1,REVIEW,PRICE_VARIANCE,Unit price is 0.75 EUR higher
+INV-004,1,PO-1004,1,REVIEW,MISSING_RECEIPT,No goods receipt exists
+INV-005,1,PO-1005,1,MATCH,,Two receipts add up to 90
+INV-006,1,PO-1006,1,REVIEW,OVER_ORDER_QTY,Invoiced quantity exceeds PO by 5
+INV-007,1,PO-1007,1,REVIEW,CURRENCY_MISMATCH,Do not compare prices across currencies
+INV-008,1,PO-1008,1,MATCH,,Partial invoice equals the amount received
+INV-009,1,PO-1009,1,MATCH,,First line of a two-line order passes
+INV-010,1,PO-1009,2,REVIEW,RECEIPT_SHORTFALL|PRICE_VARIANCE,Second line has both exceptions
+INV-011,1,PO-1010,1,REVIEW,PRICE_VARIANCE,Unit price is 0.05 EUR lower; strict policy flags both directions
+INV-012,1,PO-9999,1,REVIEW,UNKNOWN_PO_LINE,Invoice points to a nonexistent PO line

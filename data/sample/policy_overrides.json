@@ -1,0 +1,9 @@
+{
+  "PRICE_VARIANCE": {
+    "id": "LOCAL-PRICE-2026",
+    "title": "Synthetic price verification example",
+    "owner": "Procurement",
+    "clause": "Confirm all invoice unit-price changes against an approved purchase order amendment.",
+    "action": "Ask the buyer to verify the approved amendment."
+  }
+}

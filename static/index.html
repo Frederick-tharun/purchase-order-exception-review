@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purchase Order Exception Review</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body><main>
+<header><div class="overline">ACCOUNTS PAYABLE / EXCEPTION REVIEW</div><h1>Purchase Order<br>Exception Review</h1>
+<p>Catch invoice discrepancies before payment. Compare what you ordered, received, and were billed for. See the policy behind each exception and record a human review decision.</p><span id="mode" class="pill">Local three-way matching</span></header>
+<div class="workflow"><span>01 · Upload documents</span><span>02 · Compare lines</span><span>03 · Review exceptions</span></div>
+<section class="panel batch"><div class="overline">THREE-WAY MATCH</div><h2>Compare three CSV files</h2>
+<p class="muted">Try the built-in synthetic sample or upload your own synthetic purchase order, receipt and invoice files. Nothing leaves this computer.</p>
+<form id="batch-form">
+<div class="upload-grid">
+<div><label for="po">Purchase orders CSV</label><input id="po" type="file" name="purchase_orders" accept=".csv,text/csv" required><a href="/samples/purchase_orders.csv" download>Sample purchase orders</a></div>
+<div><label for="gr">Goods receipts CSV</label><input id="gr" type="file" name="goods_receipts" accept=".csv,text/csv" required><a href="/samples/goods_receipts.csv" download>Sample goods receipts</a></div>
+<div><label for="inv">Invoices CSV</label><input id="inv" type="file" name="invoices" accept=".csv,text/csv" required><a href="/samples/invoices.csv" download>Sample invoices</a></div>
+</div>
+<details><summary>Optional local policy file</summary><label for="policies">Policy overrides JSON</label><input id="policies" type="file" name="policies" accept=".json,application/json"><p class="muted">Fictional policy text only. It can change the evidence text, never the matching rules.</p></details>
+<div class="choices"><button class="primary" type="submit">Run three-way match</button><button type="button" id="sample">Run built-in sample</button></div>
+</form>
+<p id="batch-error" role="alert"></p>
+<div id="batch-results" aria-live="polite"></div></section>
+<div class="grid"><section class="panel"><div class="overline">OPTIONAL FREE-TEXT SEARCH</div><h2>Describe a separate exception</h2><span id="search-mode" class="pill">Loading search mode</span>
+<p class="muted">Use one synthetic scenario. Don’t enter real account numbers or vendor information.</p>
+<div id="examples" class="choices"><button type="button" data-query="The unit price on the supplier invoice is different from the price on our purchase order.">Price variance</button><button type="button" data-query="Supplier requests a new beneficiary bank account for payments.">Bank change</button><button type="button" data-query="How do I reset my laptop password?">Out of scope</button></div>
+<form id="triage"><label for="query">Exception description</label><textarea id="query" rows="4" maxlength="400" required placeholder="Example: We received only half the quantity on the order…"></textarea><button class="primary" type="submit">Find policy &amp; create case</button></form>
+<h3>Recent cases</h3><div id="recent" class="recent"><p class="muted">No cases yet.</p></div></section>
+<section class="panel" aria-live="polite" tabindex="-1" id="detail"><div class="overline">REVIEW DESK</div><h2>Evidence and decision</h2><p class="muted">Run a case to see the cited policy, recommended next step, and review history.</p></section></div>
+<p id="error" role="alert"></p>
+<footer>Synthetic playbook · No SAP connection · Review decisions are recorded locally and never sent to an ERP.</footer>
+</main></body></html>

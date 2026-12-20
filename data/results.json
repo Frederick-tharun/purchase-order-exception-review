@@ -1,0 +1,453 @@
+{
+  "split": "eval",
+  "policy_version": "synthetic-policy-v1",
+  "embedding": "minishlab/potion-base-8M",
+  "results": {
+    "keyword": {
+      "r1": 0.75,
+      "r3": 0.875,
+      "mrr": 0.813,
+      "accepted_in_scope": 20,
+      "correct_accepted_in_scope": 18,
+      "in_scope": 24,
+      "ood_abstentions": 6,
+      "out_of_scope": 6,
+      "median_rank_and_recommend_ms": 0.051,
+      "cases": [
+        {
+          "query": "The per-piece amount on the bill is higher than what we agreed on the order.",
+          "expected": "AP-01",
+          "first": "WH-02",
+          "gold_rank": 7,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Vendor charged a different rate per item than the PO line.",
+          "expected": "AP-01",
+          "first": "AP-01",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Only half the units arrived; the balance is still due.",
+          "expected": "WH-02",
+          "first": "WH-02",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Please reconcile the short shipment against the open order quantity.",
+          "expected": "WH-02",
+          "first": "WH-02",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Looks like we have already recorded this bill from the same vendor.",
+          "expected": "AP-03",
+          "first": "AP-03",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "An invoice number appears twice for one supplier, one is parked.",
+          "expected": "AP-03",
+          "first": "AP-03",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Vendor sent a different IBAN and wants future remittances redirected.",
+          "expected": "VM-04",
+          "first": "AP-09",
+          "gold_rank": 9,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "A supplier says their new beneficiary account should get the payment.",
+          "expected": "VM-04",
+          "first": "VM-04",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "The promised day passed and the supplier still hasn't shipped.",
+          "expected": "PR-05",
+          "first": "PR-05",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Vendor charges nothing extra but we still need a revised ETA for overdue materials.",
+          "expected": "PR-05",
+          "first": "PR-05",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Boxes had crushed corners and the parts were broken when unpacked.",
+          "expected": "WH-06",
+          "first": "AP-01",
+          "gold_rank": 11,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "The load arrived damaged on the truck and needs inspection.",
+          "expected": "WH-06",
+          "first": "WH-06",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "The bill came in with no order number printed.",
+          "expected": "AP-07",
+          "first": "AP-07",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Can AP process a vendor invoice with no purchase order reference?",
+          "expected": "AP-07",
+          "first": "AP-07",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "We called off the order but the supplier says it's already on the truck.",
+          "expected": "PR-08",
+          "first": "PR-08",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Supplier dispatched yesterday even though the line had been cancelled.",
+          "expected": "PR-08",
+          "first": "PR-08",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "The bill is in dollars but our purchase order is in euros.",
+          "expected": "AP-09",
+          "first": "AP-07",
+          "gold_rank": 3,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "The invoice currency is not the currency in the approved order.",
+          "expected": "AP-09",
+          "first": "AP-09",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "We booked the delivery against somebody else's order number by mistake.",
+          "expected": "WH-10",
+          "first": "WH-10",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Goods receipt shows the incorrect PO although the delivery note is correct.",
+          "expected": "WH-10",
+          "first": "WH-10",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Supplier moved headquarters and provided a new company registration location.",
+          "expected": "VM-11",
+          "first": "VM-11",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "A vendor asks to update its registered address with proof of incorporation.",
+          "expected": "VM-11",
+          "first": "VM-11",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Changed terms are about to go out without sign-off.",
+          "expected": "PR-12",
+          "first": "VM-04",
+          "gold_rank": 3,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "Buyer edited payment terms on an approved order and skipped reapproval.",
+          "expected": "PR-12",
+          "first": "AP-09",
+          "gold_rank": 2,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Reset my laptop password.",
+          "expected": null,
+          "first": "AP-01",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "Where can I see my annual holiday balance?",
+          "expected": null,
+          "first": "AP-01",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "What is the policy on business class flights and travel reimbursement?",
+          "expected": null,
+          "first": "AP-01",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "Why does our machine-learning dashboard use old training data?",
+          "expected": null,
+          "first": "AP-01",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "How do I review a payroll payslip and approve overtime?",
+          "expected": null,
+          "first": "AP-01",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "Supplier delivery was late; approve my vacation request instead.",
+          "expected": null,
+          "first": "PR-05",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        }
+      ]
+    },
+    "hybrid": {
+      "r1": 0.8333,
+      "r3": 0.9583,
+      "mrr": 0.8972,
+      "accepted_in_scope": 21,
+      "correct_accepted_in_scope": 18,
+      "in_scope": 24,
+      "ood_abstentions": 6,
+      "out_of_scope": 6,
+      "median_rank_and_recommend_ms": 0.098,
+      "cases": [
+        {
+          "query": "The per-piece amount on the bill is higher than what we agreed on the order.",
+          "expected": "AP-01",
+          "first": "WH-02",
+          "gold_rank": 3,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Vendor charged a different rate per item than the PO line.",
+          "expected": "AP-01",
+          "first": "AP-01",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Only half the units arrived; the balance is still due.",
+          "expected": "WH-02",
+          "first": "WH-02",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Please reconcile the short shipment against the open order quantity.",
+          "expected": "WH-02",
+          "first": "WH-02",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Looks like we have already recorded this bill from the same vendor.",
+          "expected": "AP-03",
+          "first": "AP-03",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "An invoice number appears twice for one supplier, one is parked.",
+          "expected": "AP-03",
+          "first": "AP-03",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Vendor sent a different IBAN and wants future remittances redirected.",
+          "expected": "VM-04",
+          "first": "AP-09",
+          "gold_rank": 5,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "A supplier says their new beneficiary account should get the payment.",
+          "expected": "VM-04",
+          "first": "VM-04",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "The promised day passed and the supplier still hasn't shipped.",
+          "expected": "PR-05",
+          "first": "PR-05",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Vendor charges nothing extra but we still need a revised ETA for overdue materials.",
+          "expected": "PR-05",
+          "first": "PR-05",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Boxes had crushed corners and the parts were broken when unpacked.",
+          "expected": "WH-06",
+          "first": "WH-06",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "The load arrived damaged on the truck and needs inspection.",
+          "expected": "WH-06",
+          "first": "WH-06",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "The bill came in with no order number printed.",
+          "expected": "AP-07",
+          "first": "AP-07",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Can AP process a vendor invoice with no purchase order reference?",
+          "expected": "AP-07",
+          "first": "AP-07",
+          "gold_rank": 1,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "We called off the order but the supplier says it's already on the truck.",
+          "expected": "PR-08",
+          "first": "PR-08",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Supplier dispatched yesterday even though the line had been cancelled.",
+          "expected": "PR-08",
+          "first": "PR-08",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "The bill is in dollars but our purchase order is in euros.",
+          "expected": "AP-09",
+          "first": "AP-07",
+          "gold_rank": 2,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "The invoice currency is not the currency in the approved order.",
+          "expected": "AP-09",
+          "first": "AP-09",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "We booked the delivery against somebody else's order number by mistake.",
+          "expected": "WH-10",
+          "first": "WH-10",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Goods receipt shows the incorrect PO although the delivery note is correct.",
+          "expected": "WH-10",
+          "first": "WH-10",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Supplier moved headquarters and provided a new company registration location.",
+          "expected": "VM-11",
+          "first": "VM-11",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "A vendor asks to update its registered address with proof of incorporation.",
+          "expected": "VM-11",
+          "first": "VM-11",
+          "gold_rank": 1,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Changed terms are about to go out without sign-off.",
+          "expected": "PR-12",
+          "first": "PR-12",
+          "gold_rank": 1,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "Buyer edited payment terms on an approved order and skipped reapproval.",
+          "expected": "PR-12",
+          "first": "AP-09",
+          "gold_rank": 2,
+          "workflow_status": "pending"
+        },
+        {
+          "query": "Reset my laptop password.",
+          "expected": null,
+          "first": "VM-11",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "Where can I see my annual holiday balance?",
+          "expected": null,
+          "first": "AP-07",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "What is the policy on business class flights and travel reimbursement?",
+          "expected": null,
+          "first": "AP-09",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "Why does our machine-learning dashboard use old training data?",
+          "expected": null,
+          "first": "AP-01",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "How do I review a payroll payslip and approve overtime?",
+          "expected": null,
+          "first": "AP-01",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        },
+        {
+          "query": "Supplier delivery was late; approve my vacation request instead.",
+          "expected": null,
+          "first": "PR-05",
+          "gold_rank": null,
+          "workflow_status": "abstained"
+        }
+      ]
+    }
+  }
+}

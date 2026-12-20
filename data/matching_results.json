@@ -1,0 +1,110 @@
+{
+  "invoice_lines": 12,
+  "matches": 4,
+  "for_review": 8,
+  "exact_answer_key_agreement": 12,
+  "missing_answer_key_rows": 0,
+  "rows": [
+    {
+      "invoice_id": "INV-001",
+      "invoice_line": "1",
+      "status": "MATCH",
+      "flags": [],
+      "correct": true
+    },
+    {
+      "invoice_id": "INV-002",
+      "invoice_line": "1",
+      "status": "REVIEW",
+      "flags": [
+        "RECEIPT_SHORTFALL"
+      ],
+      "correct": true
+    },
+    {
+      "invoice_id": "INV-003",
+      "invoice_line": "1",
+      "status": "REVIEW",
+      "flags": [
+        "PRICE_VARIANCE"
+      ],
+      "correct": true
+    },
+    {
+      "invoice_id": "INV-004",
+      "invoice_line": "1",
+      "status": "REVIEW",
+      "flags": [
+        "MISSING_RECEIPT"
+      ],
+      "correct": true
+    },
+    {
+      "invoice_id": "INV-005",
+      "invoice_line": "1",
+      "status": "MATCH",
+      "flags": [],
+      "correct": true
+    },
+    {
+      "invoice_id": "INV-006",
+      "invoice_line": "1",
+      "status": "REVIEW",
+      "flags": [
+        "OVER_ORDER_QTY"
+      ],
+      "correct": true
+    },
+    {
+      "invoice_id": "INV-007",
+      "invoice_line": "1",
+      "status": "REVIEW",
+      "flags": [
+        "CURRENCY_MISMATCH"
+      ],
+      "correct": true
+    },
+    {
+      "invoice_id": "INV-008",
+      "invoice_line": "1",
+      "status": "MATCH",
+      "flags": [],
+      "correct": true
+    },
+    {
+      "invoice_id": "INV-009",
+      "invoice_line": "1",
+      "status": "MATCH",
+      "flags": [],
+      "correct": true
+    },
+    {
+      "invoice_id": "INV-010",
+      "invoice_line": "1",
+      "status": "REVIEW",
+      "flags": [
+        "RECEIPT_SHORTFALL",
+        "PRICE_VARIANCE"
+      ],
+      "correct": true
+    },
+    {
+      "invoice_id": "INV-011",
+      "invoice_line": "1",
+      "status": "REVIEW",
+      "flags": [
+        "PRICE_VARIANCE"
+      ],
+      "correct": true
+    },
+    {
+      "invoice_id": "INV-012",
+      "invoice_line": "1",
+      "status": "REVIEW",
+      "flags": [
+        "UNKNOWN_PO_LINE"
+      ],
+      "correct": true
+    }
+  ]
+}
