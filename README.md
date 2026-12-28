@@ -76,7 +76,7 @@ The example [policy_overrides.json](data/sample/policy_overrides.json) shows how
 | Invoice lines with the expected status and flags | 12 / 12 |
 | Matched lines | 4 |
 | Lines routed to review | 8 |
-| Automated tests passed | 15 / 15 |
+| Automated tests passed | 17 / 17 |
 
 
 ```bash
