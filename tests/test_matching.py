@@ -2,12 +2,13 @@ import json
 import tempfile
 import threading
 import unittest
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from urllib.request import Request, urlopen
 from urllib.error import HTTPError
 
 from evaluate_matching import evaluate
-from matching import FIELDS, SAMPLE, match
+from matching import FIELDS, SAMPLE, batch_digest, match
 from review import Cases, Retriever
 from server import create_server
 
@@ -60,6 +61,24 @@ class Matching(unittest.TestCase):
         self.assertEqual(r["receipt_count"],0)
         self.assertEqual([x["code"] for x in r["flags"]],["MISSING_RECEIPT"])
 
+    def test_batch_digest_ignores_field_order_not_content(self):
+        same = dict(reversed(list(self.files.items())))
+        self.assertEqual(batch_digest(self.files), batch_digest(same))
+        same["invoices"] += b"\n"
+        self.assertNotEqual(batch_digest(self.files), batch_digest(same))
+        self.assertNotEqual(batch_digest(self.files), batch_digest({**self.files, "policies": b"{}"}))
+
+    def test_concurrent_imports_reuse_one_batch(self):
+        with tempfile.TemporaryDirectory() as d:
+            cases = Cases(Path(d) / "db.sqlite3")
+            rows = match(self.files)
+            key = batch_digest(self.files)
+            with ThreadPoolExecutor(max_workers=2) as pool:
+                results = list(pool.map(lambda _: cases.import_batch(rows, key), range(2)))
+            self.assertEqual(sorted(replayed for _, replayed in results), [False, True])
+            self.assertEqual([r["id"] for r in results[0][0]], [r["id"] for r in results[1][0]])
+            self.assertEqual(len(cases.recent()), 12)
+
     def test_browser_equivalent_multipart_and_review(self):
         with tempfile.TemporaryDirectory() as d:
             cases=Cases(Path(d)/"db.sqlite3")
@@ -90,6 +109,14 @@ class Matching(unittest.TestCase):
                 with urlopen(Request(base+f'/api/cases/{review_case["id"]}/review',payload,hdr)) as f:
                     self.assertEqual(json.load(f)["status"],"approved")
                 self.assertEqual(cases.get(review_case["id"])["events"][0]["note"],"Reviewed sample.")
+                # A double-click or network retry must not reset the prior decision.
+                with urlopen(Request(base+"/api/matches",data,headers)) as f:
+                    self.assertEqual(f.status,200)
+                    replay=json.load(f)
+                self.assertTrue(replay["replayed"])
+                self.assertEqual([r["id"] for r in replay["rows"]],[r["id"] for r in rows])
+                self.assertEqual(replay["rows"][9]["status"],"approved")
+                self.assertEqual(len(cases.get(review_case["id"])["events"]),1)
                 with self.assertRaises(HTTPError) as err:
                     urlopen(Request(base+f'/api/cases/{approved_match["id"]}/review',payload,hdr))
                 self.assertEqual(err.exception.code,400)

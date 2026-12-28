@@ -18,7 +18,7 @@ An accounts payable analyst receives an invoice for 100 units. The purchase orde
 | An invoice can exceed received quantities, use the wrong price, or use the wrong currency. | The queue shows ordered, received, and billed values side by side, with a separate flag and policy reference for each discrepancy. |
 | A handoff can lose the reason a line was flagged or reviewed. | The reviewer’s decision and note stay with the case in a local record. |
 
-The intended benefits are fewer missed discrepancies and less manual reconciliation. Those benefits haven’t been measured in a live finance operation. This is a working local application tested with synthetic data, not an SAP integration or a payment approval system.
+The intended benefits are fewer missed discrepancies and less manual reconciliation. Those benefits haven’t been measured in a live finance operation. This is a working local application tested with synthetic data, not an SAP integration or a payment approval system. Upload retries are idempotent: the exact same CSV and optional policy file contents return the previous cases and their current review status instead of creating duplicates.
 
 ## How it works
 
@@ -107,3 +107,7 @@ The web server binds to loopback. Data never goes to SAP, third-party services, 
 - Evaluate with de-identified finance exports before making claims about time savings or missed exceptions.
 
 Built by [Frederick Tharun Theodore](https://frederick-tharun.github.io/) · [LinkedIn](https://www.linkedin.com/in/frederick-tharun-theodore)
+
+### Exact upload retry behavior
+
+A SHA-256 fingerprint of the named file contents is stored with newly imported batches. Retries reuse their original case IDs, preserve decisions and return HTTP 200; initial uploads return HTTP 201. Any byte change starts a new batch, including a change to the optional policy file. Files themselves are not retained, and this is not cross-batch invoice deduplication. Pre-upgrade cases have no fingerprint and remain untouched.

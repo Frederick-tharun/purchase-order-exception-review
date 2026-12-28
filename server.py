@@ -6,7 +6,7 @@ from urllib.parse import urlsplit
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from review import Retriever, Cases
-from matching import FIELDS, MAX_FILE, SAMPLE, match, parse_upload
+from matching import FIELDS, MAX_FILE, SAMPLE, batch_digest, match, parse_upload
 
 STATIC = Path(__file__).parent / "static"
 ASSETS = {"/":("index.html","text/html"), "/style.css":("style.css","text/css"),
@@ -65,7 +65,8 @@ class Handler(BaseHTTPRequestHandler):
                 if not 0 < n <= 4 * MAX_FILE + 8192:
                     return self.send({"error":"Invalid upload size."},400)
                 files = parse_upload(content_type,self.rfile.read(n))
-                return self.send({"rows":self.server.cases.create_batch(match(files))},201)
+                rows, replayed = self.server.cases.import_batch(match(files), batch_digest(files))
+                return self.send({"rows": rows, "replayed": replayed}, 200 if replayed else 201)
 
             # Browser cross-origin forms cannot send a JSON content type without a preflight.
             if self.headers.get_content_type() != "application/json":

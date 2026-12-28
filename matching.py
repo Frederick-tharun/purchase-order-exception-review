@@ -1,5 +1,6 @@
 """Deterministic local three-way match. Raw uploaded files are not retained."""
 import csv
+import hashlib
 import io
 import json
 import re
@@ -55,6 +56,17 @@ def parse_upload(content_type, data):
     if not FIELDS.keys() <= files.keys():
         raise ValueError("Select purchase orders, goods receipts, and invoices.")
     return files
+
+
+def batch_digest(files):
+    """Fingerprint exact uploaded bytes (including an optional policy file)."""
+    digest = hashlib.sha256(b"purchase-order-import-v1\0")
+    for name in sorted(files):
+        content = files[name]
+        digest.update(name.encode("ascii") + b"\0")
+        digest.update(len(content).to_bytes(8, "big"))
+        digest.update(content)
+    return digest.hexdigest()
 
 
 def csv_rows(kind, content):
