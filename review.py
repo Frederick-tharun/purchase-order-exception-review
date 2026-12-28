@@ -95,6 +95,10 @@ class Cases:
               CREATE TABLE IF NOT EXISTS events
               (id INTEGER PRIMARY KEY, case_id INTEGER NOT NULL REFERENCES cases(id), actor TEXT NOT NULL,
                decision TEXT NOT NULL, note TEXT NOT NULL, created_at TEXT NOT NULL);
+              CREATE TABLE IF NOT EXISTS match_imports
+              (batch_key TEXT NOT NULL, position INTEGER NOT NULL,
+               case_id INTEGER NOT NULL UNIQUE REFERENCES cases(id),
+               PRIMARY KEY(batch_key, position));
             """)
 
     @contextmanager
@@ -115,15 +119,38 @@ class Cases:
         return self.get(case_id)
 
     def create_batch(self, results):
+        rows, _ = self.import_batch(results)
+        return rows
+
+    def import_batch(self, results, batch_key=None):
+        """Create a batch atomically, or return the existing cases on exact replay.
+
+        Older cases without a stored batch key are left unchanged.
+        """
         with self.connect() as con:
+            con.execute("BEGIN IMMEDIATE")
+            if batch_key is not None:
+                existing = con.execute("""
+                    SELECT c.id, c.status, c.recommendation
+                    FROM match_imports m JOIN cases c ON c.id = m.case_id
+                    WHERE m.batch_key=? ORDER BY m.position
+                    """, (batch_key,)).fetchall()
+                if existing:
+                    return [{"id": row["id"], "status": row["status"],
+                             "recommendation": json.loads(row["recommendation"])}
+                            for row in existing], True
             ids = []
-            for r in results:
+            for position, r in enumerate(results):
                 label = f"{r['invoice_id']} / line {r['invoice_line']} → {r['po_id']} / line {r['po_line']}"
-                ids.append(con.execute(
+                case_id = con.execute(
                     "INSERT INTO cases(query,recommendation,status) VALUES (?,?,?)",
-                    (label, json.dumps(r), r["status"])).lastrowid)
-        return [{"id":id_, "status":r["status"], "recommendation":r}
-                for id_,r in zip(ids,results)]
+                    (label, json.dumps(r), r["status"])).lastrowid
+                ids.append(case_id)
+                if batch_key is not None:
+                    con.execute("INSERT INTO match_imports(batch_key,position,case_id) VALUES (?,?,?)",
+                                (batch_key, position, case_id))
+            return [{"id": id_, "status": r["status"], "recommendation": r}
+                    for id_, r in zip(ids, results)], False
 
     def get(self, case_id):
         with self.connect() as con:
